@@ -44,7 +44,6 @@
         .love_word {
             color: #f48fb1;
             font-weight: bold;
-            transform: translate(-50%, -50%);
             text-shadow:
                 0 0 8px rgba(244, 143, 177, 0.85),
                 0 0 18px rgba(234, 128, 176, 0.4);
@@ -77,17 +76,14 @@
             const minSide = Math.min(vw, vh);
             const isMobile = vw < 600;
 
-            // Mobilde daha ferah dursun diye daha az eleman
             const totalElements = isMobile ? 42 : 68;
 
-            // Ekran boyutuna göre yazı boyutu ve harf aralığı
             const fontSize = isMobile
                 ? Math.max(5.5, Math.min(8.5, vw * 0.0155))
                 : Math.max(8, Math.min(11, minSide * 0.013));
 
             const letterSpacing = isMobile ? 0.4 : 1;
 
-            // Kelimenin tahmini genişliğine göre kalp ölçeğini ayarla (taşma olmasın)
             const textLength = textList[currentTextIndex].length;
             const estimatedWordWidth = textLength * (fontSize * 0.62 + letterSpacing);
             scale = Math.max(5.5, (minSide - estimatedWordWidth * 1.15) / 34);
@@ -114,7 +110,6 @@
             }
         }
 
-        // Tıklayınca yazı değişimi (listeye başka yazılar eklersen çalışır)
         document.body.addEventListener('click', () => {
             if (textList.length <= 1) return;
             currentTextIndex = (currentTextIndex + 1) % textList.length;
@@ -130,7 +125,6 @@
                 const item = elements[i];
                 const t = (item.index / item.total) * Math.PI * 2 + time;
 
-                // Kalp formu denklemi (y - 2.55 ile dikey olarak tam ortalandı)
                 const x = 16 * Math.pow(Math.sin(t), 3);
                 const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) - 2.55;
 
