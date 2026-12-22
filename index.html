@@ -16,8 +16,7 @@
             height: 100dvh;
             background-color: #050505;
             overflow: hidden;
-            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -28,6 +27,34 @@
             top: 50%;
             width: 0;
             height: 0;
+        }
+
+        .center_name {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+            color: #fff0f6;
+            font-size: clamp(1.5rem, 6.5vw, 3rem);
+            font-weight: bold;
+            letter-spacing: 3px;
+            white-space: nowrap;
+            text-shadow:
+                0 0 12px rgba(234, 128, 176, 0.95),
+                0 0 28px rgba(234, 128, 176, 0.65);
+            z-index: 10;
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.95;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.06);
+                opacity: 1;
+            }
         }
 
         .love_wrapper {
@@ -42,16 +69,11 @@
         }
 
         .love_word {
-            color: #f48fb1;
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.05;
-            text-shadow:
-                0 0 8px rgba(244, 143, 177, 0.85),
-                0 0 18px rgba(234, 128, 176, 0.45);
-            white-space: pre;
-            opacity: 0.95;
-            transition: color 0.3s ease;
+            color: #ea80b0;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+            white-space: nowrap;
+            opacity: 0.92;
         }
     </style>
 </head>
@@ -63,33 +85,32 @@
         const ui = document.getElementById('ui');
         let elements = [];
         let scale = 14;
-        let currentTextIndex = 0;
-
-        const textList = [
-            'seni seviyorum\nşevvalim'
-        ];
+        const wordText = 'seni seviyorum';
 
         function setupHeart() {
             ui.innerHTML = '';
             elements = [];
+
+            const centerName = document.createElement('div');
+            centerName.className = 'center_name';
+            centerName.innerText = 'Şevvalim';
+            ui.appendChild(centerName);
 
             const vw = window.innerWidth;
             const vh = window.innerHeight;
             const minSide = Math.min(vw, vh);
             const isMobile = vw < 600;
 
-            const totalElements = isMobile ? 20 : 36;
+            const totalElements = isMobile ? 52 : 96;
 
             const fontSize = isMobile
-                ? Math.max(11, Math.min(14, vw * 0.032))
-                : Math.max(13, Math.min(16, minSide * 0.017));
+                ? Math.max(9.5, Math.min(12.5, vw * 0.027))
+                : Math.max(11, Math.min(14, minSide * 0.0155));
 
-            const longestLine = textList[currentTextIndex]
-                .split('\n')
-                .reduce((max, line) => Math.max(max, line.length), 0);
+            const letterSpacing = isMobile ? 0.6 : 1.5;
 
-            const estimatedWordWidth = longestLine * (fontSize * 0.52);
-            const margin = isMobile ? 20 : 60;
+            const estimatedWordWidth = wordText.length * (fontSize * 0.6 + letterSpacing);
+            const margin = isMobile ? 20 : 50;
             scale = Math.max(7, (minSide - estimatedWordWidth - margin) / 32);
 
             for (let i = 0; i < totalElements; i++) {
@@ -98,26 +119,20 @@
 
                 const wordDiv = document.createElement('div');
                 wordDiv.className = 'love_word';
-                wordDiv.innerText = textList[currentTextIndex];
+                wordDiv.innerText = wordText;
                 wordDiv.style.fontSize = `${fontSize}px`;
+                wordDiv.style.letterSpacing = `${letterSpacing}px`;
 
                 wrapperDiv.appendChild(wordDiv);
                 ui.appendChild(wrapperDiv);
 
                 elements.push({
                     element: wrapperDiv,
-                    wordElement: wordDiv,
                     index: i,
                     total: totalElements
                 });
             }
         }
-
-        document.body.addEventListener('click', () => {
-            if (textList.length <= 1) return;
-            currentTextIndex = (currentTextIndex + 1) % textList.length;
-            setupHeart();
-        });
 
         let time = 0;
 
