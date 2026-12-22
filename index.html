@@ -16,7 +16,7 @@
             height: 100dvh;
             background-color: #050505;
             overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
             cursor: pointer;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -43,12 +43,14 @@
 
         .love_word {
             color: #f48fb1;
-            font-weight: bold;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.05;
             text-shadow:
                 0 0 8px rgba(244, 143, 177, 0.85),
-                0 0 18px rgba(234, 128, 176, 0.4);
-            white-space: nowrap;
-            opacity: 0.92;
+                0 0 18px rgba(234, 128, 176, 0.45);
+            white-space: pre;
+            opacity: 0.95;
             transition: color 0.3s ease;
         }
     </style>
@@ -64,7 +66,7 @@
         let currentTextIndex = 0;
 
         const textList = [
-            'seni seviyorum şevvalim'
+            'seni seviyorum\nşevvalim'
         ];
 
         function setupHeart() {
@@ -76,17 +78,19 @@
             const minSide = Math.min(vw, vh);
             const isMobile = vw < 600;
 
-            const totalElements = isMobile ? 32 : 68;
+            const totalElements = isMobile ? 20 : 36;
 
             const fontSize = isMobile
-                ? Math.max(9.5, Math.min(12.5, vw * 0.026))
-                : Math.max(9, Math.min(12, minSide * 0.014));
+                ? Math.max(11, Math.min(14, vw * 0.032))
+                : Math.max(13, Math.min(16, minSide * 0.017));
 
-            const letterSpacing = isMobile ? 0.2 : 1;
+            const longestLine = textList[currentTextIndex]
+                .split('\n')
+                .reduce((max, line) => Math.max(max, line.length), 0);
 
-            const textLength = textList[currentTextIndex].length;
-            const estimatedWordWidth = textLength * (fontSize * 0.6 + letterSpacing);
-            scale = Math.max(5.5, (minSide - estimatedWordWidth - (isMobile ? 16 : 40)) / 32);
+            const estimatedWordWidth = longestLine * (fontSize * 0.52);
+            const margin = isMobile ? 20 : 60;
+            scale = Math.max(7, (minSide - estimatedWordWidth - margin) / 32);
 
             for (let i = 0; i < totalElements; i++) {
                 const wrapperDiv = document.createElement('div');
@@ -96,7 +100,6 @@
                 wordDiv.className = 'love_word';
                 wordDiv.innerText = textList[currentTextIndex];
                 wordDiv.style.fontSize = `${fontSize}px`;
-                wordDiv.style.letterSpacing = `${letterSpacing}px`;
 
                 wrapperDiv.appendChild(wordDiv);
                 ui.appendChild(wrapperDiv);
