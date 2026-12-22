@@ -76,17 +76,17 @@
             const minSide = Math.min(vw, vh);
             const isMobile = vw < 600;
 
-            const totalElements = isMobile ? 42 : 68;
+            const totalElements = isMobile ? 32 : 68;
 
             const fontSize = isMobile
-                ? Math.max(5.5, Math.min(8.5, vw * 0.0155))
-                : Math.max(8, Math.min(11, minSide * 0.013));
+                ? Math.max(9.5, Math.min(12.5, vw * 0.026))
+                : Math.max(9, Math.min(12, minSide * 0.014));
 
-            const letterSpacing = isMobile ? 0.4 : 1;
+            const letterSpacing = isMobile ? 0.2 : 1;
 
             const textLength = textList[currentTextIndex].length;
-            const estimatedWordWidth = textLength * (fontSize * 0.62 + letterSpacing);
-            scale = Math.max(5.5, (minSide - estimatedWordWidth * 1.15) / 34);
+            const estimatedWordWidth = textLength * (fontSize * 0.6 + letterSpacing);
+            scale = Math.max(5.5, (minSide - estimatedWordWidth - (isMobile ? 16 : 40)) / 32);
 
             for (let i = 0; i < totalElements; i++) {
                 const wrapperDiv = document.createElement('div');
